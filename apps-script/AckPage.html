@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f3f6fb;
+      color: #1e293b;
+      margin: 0;
+      padding: 32px 16px;
+    }
+    .card {
+      max-width: 540px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    .header {
+      background: #1b365d;
+      color: #ffffff;
+      padding: 20px 24px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .header p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .body {
+      padding: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .ok { background: #dcfce7; color: #166534; }
+    .err { background: #fee2e2; color: #991b1b; }
+    .info { background: #dbeafe; color: #1e40af; }
+    .kv {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .kv strong { color: #0f172a; }
+    .footer {
+      padding: 12px 24px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 11px;
+      color: #64748b;
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>Allo Innoware — Task Escalation Tracker</h1>
+      <p>Manager Acknowledgement Portal</p>
+    </div>
+    <div class="body">
+      <div class="badge <?= badgeClass ?>"><?= statusLabel ?></div>
+      <h2 style="margin: 0 0 8px; font-size: 17px;"><?= headline ?></h2>
+      <p style="margin: 0; font-size: 14px; color: #475569;"><?= message ?></p>
+      <? if (details && details.length > 0) { ?>
+      <div class="kv">
+        <? for (var i = 0; i < details.length; i++) { ?>
+          <div><strong><?= details[i].label ?>:</strong> <?= details[i].value ?></div>
+        <? } ?>
+      </div>
+      <? } ?>
+    </div>
+    <div class="footer">
+      Logged automatically in Google Sheets (<code>Task_Tracker</code>, <code>Manager_Review</code>, and <code>Alert_Log</code>). Safe to close this tab.
+    </div>
+  </div>
+</body>
+</html>

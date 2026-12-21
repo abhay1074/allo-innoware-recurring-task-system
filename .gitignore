@@ -1,0 +1,10 @@
+# Local / private files not part of the submission
+*.mp4
+docs/SUBMISSION_EMAIL_TEMPLATE.md
+docs/DEMO_VIDEO_SCRIPT.md
+scripts/generate_gsheets_batches.py
+scripts/build_demo_video.py
+__pycache__/
+*.pyc
+~$*.xlsx
+.claude/
